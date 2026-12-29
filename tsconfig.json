@@ -2,7 +2,7 @@
   "compilerOptions": {
     "lib": ["ESNext"],
     "target": "ESNext",
-    "module": "NodeNext",
+    "module": "ESNext",
     "moduleDetection": "force",
     "declaration": true,
     "outDir": "./dist",
@@ -11,8 +11,7 @@
     "noFallthroughCasesInSwitch": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "noPropertyAccessFromIndexSignature": true,
-    "moduleResolution": "NodeNext"
+    "noPropertyAccessFromIndexSignature": true
   },
   "include": ["index.ts"]
 }

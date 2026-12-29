@@ -1,5 +1,0 @@
-{
-  "imports": {
-    "network-default-gateway": "./mock.ts"
-  }
-}

@@ -79,7 +79,7 @@ bun test test/v4-bun.test.ts
 Deno:
 
 ```bash
-deno test test/deno/v4-deno.test.ts --import-map test/deno/deno.test.json --allow-run --allow-read
+deno test test/v4-deno.test.ts --allow-run --allow-read
 ```
 
 Node:

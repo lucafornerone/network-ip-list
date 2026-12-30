@@ -4,9 +4,9 @@
 
 ## Purpose
 
-Easily generate a comprehensive list of available IPv4 addresses on your current active network connection.
+Easily generate a comprehensive list of usable IPv4 addresses on your current active network connection.
 
-This package includes filtering options, allowing you to exclude specific addresses such as routers, broadcast addresses, and your own device IP for a cleaner, more focused result.
+By default, only assignable host IPs are returned. You can optionally include the network ID, gateway, broadcast address, or your own device IP.
 
 ## How it works
 
@@ -43,9 +43,21 @@ npm install network-ip-list
 import { NetworkElement, v4IpList } from 'network-ip-list';
 
 (async () => {
-  // Get all available IPv4 addresses in the network
+  // Get only usable host IPv4 addresses in the subnet
   const ipList = await v4IpList();
   console.log(ipList);
+  /*
+  [
+  '192.168.1.2', '192.168.1.3', '192.168.1.4', '192.168.1.6',
+  '192.168.1.7', '192.168.1.8', '192.168.1.9', '192.168.1.10',
+  ... ]
+  */
+
+  // Include specific network elements
+  const customIpList = await v4IpList({
+    include: [NetworkElement.Gateway, NetworkElement.CurrentDevice]
+  });
+  console.log(customIpList);
   /*
   [
   '192.168.1.1', '192.168.1.2', '192.168.1.3', '192.168.1.4',
@@ -53,15 +65,15 @@ import { NetworkElement, v4IpList } from 'network-ip-list';
   ... ]
   */
 
-  // Omit the gateway and device's own IP from the results
-  const filteredIpList = await v4IpList({
-    omit: [NetworkElement.Gateway, NetworkElement.CurrentDevice],
+  // Get the complete range of IPv4 addresses in the subnet
+  const fullIpList = await v4IpList({
+    include: [NetworkElement.NetworkID, NetworkElement.Gateway, NetworkElement.CurrentDevice, NetworkElement.Broadcast]
   });
-  console.log(filteredIpList);
+  console.log(fullIpList);
   /*
   [
-  '192.168.1.2', '192.168.1.3', '192.168.1.4', '192.168.1.6',
-  '192.168.1.7', '192.168.1.8',
+  '192.168.1.0', '192.168.1.1', '192.168.1.2', '192.168.1.3',
+  '192.168.1.4', '192.168.1.5', '192.168.1.6', '192.168.1.87',
   ... ]
   */
 })();
